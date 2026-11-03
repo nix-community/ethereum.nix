@@ -4,15 +4,16 @@
   lib,
   nix-update-script,
   stdenv,
+  versionCheckHook,
   zlib,
 }:
 stdenv.mkDerivation rec {
   pname = "staking-deposit-cli";
-  version = "1.3.1";
+  version = "1.4.0";
 
   src = fetchurl {
-    url = "https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v1.2.2/ethstaker_deposit-cli-b13dcb9-linux-amd64.tar.gz";
-    hash = "sha256-BK8/T9L9zPSuBgq95HY3YioxEU2fLlPmJyKmlKTVsgY=";
+    url = "https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v${version}/ethstaker_deposit-cli-f5bb1fa-linux-amd64.tar.gz";
+    hash = "sha256-9M86cUTfRINTCsb50HSNb2BrGFXPDkwP5SculMKRHZU=";
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];
@@ -27,6 +28,10 @@ stdenv.mkDerivation rec {
 
     runHook postInstall
   '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--version";
 
   passthru = {
     category = "Staking Tools";
