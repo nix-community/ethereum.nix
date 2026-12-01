@@ -6,7 +6,7 @@ pkgs.fetchFromGitHub {
   fetchSubmodules = true;
   # NOTE: hardcoded by ethereum.nix
   # NimbleStableCommit in ${src}/vendor/nimbus-build-system/vendor/Nim/koch.nim
-  rev = "a399f502dec7ffcd905c1cf54b13274ad990bada";
+  rev = "5798d2385808f6593afe77e4c36250c6ec63e53c";
   # WARNING: Requires manual updates when Nim compiler version changes.
-  hash = "sha256-39d9EsS0opz6vQzSE91gBRQbaTPeebVQLf/QdJoaD8o=";
+  hash = "sha256-mxr2PdER6Nca2UK3vlMjiShWPsswX9d93OKU7rcILnI=";
 }
