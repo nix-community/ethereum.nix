@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -164,6 +165,74 @@ class BranchTests(unittest.TestCase):
                 call,
             )
         self.assertEqual(call.call_count, 1)
+
+
+class EnsurePrTests(unittest.TestCase):
+    TITLE = "tracoor: 0.1.4 -> 0.2.1"
+
+    def setUp(self):
+        self.STATE = {"branch": "update/tracoor"}
+
+    def github(self, existing):
+        def call(endpoint, payload=None, method=None):
+            if endpoint.startswith("repos/o/r/pulls?"):
+                return existing
+            if endpoint == "repos/o/r/pulls":
+                return {"number": 7}
+            return {}
+
+        return Mock(side_effect=call)
+
+    def pr(self, title, login=branches.BOT):
+        return {"number": 5, "title": title, "user": {"login": login}}
+
+    def patches(self, call):
+        return [c for c in call.call_args_list if c.kwargs.get("method") == "PATCH"]
+
+    def test_refreshed_bot_branch_gets_new_title(self):
+        call = self.github([self.pr("tracoor: 0.1.4 -> 0.1.5")])
+        number = branches.ensure_pr(
+            self.STATE, self.TITLE, "o/r", "abc", "tracoor", call
+        )
+        self.assertEqual(number, "5")
+        self.assertEqual(
+            self.patches(call),
+            [
+                unittest.mock.call(
+                    "repos/o/r/pulls/5", {"title": self.TITLE}, method="PATCH"
+                )
+            ],
+        )
+
+    def test_human_edited_title_is_kept(self):
+        call = self.github([self.pr("tracoor: 0.1.4 -> 0.1.5 (needs migration)")])
+        branches.ensure_pr(self.STATE, self.TITLE, "o/r", "abc", "tracoor", call)
+        self.assertEqual(self.patches(call), [])
+
+    def test_human_opened_pr_is_kept(self):
+        call = self.github([self.pr("tracoor: 0.1.4 -> 0.1.5", login="someone")])
+        branches.ensure_pr(self.STATE, self.TITLE, "o/r", "abc", "tracoor", call)
+        self.assertEqual(self.patches(call), [])
+
+    def test_current_title_is_not_patched(self):
+        call = self.github([self.pr(self.TITLE)])
+        branches.ensure_pr(self.STATE, self.TITLE, "o/r", "abc", "tracoor", call)
+        self.assertEqual(self.patches(call), [])
+
+    def test_other_package_title_is_kept(self):
+        call = self.github([self.pr("tracoor-ui: 1 -> 2")])
+        branches.ensure_pr(self.STATE, self.TITLE, "o/r", "abc", "tracoor", call)
+        self.assertEqual(self.patches(call), [])
+
+    def test_new_pr_is_created_and_labelled(self):
+        call = self.github([])
+        number = branches.ensure_pr(
+            self.STATE, self.TITLE, "o/r", "abc", "tracoor", call
+        )
+        self.assertEqual(number, "7")
+        endpoints = [c.args[0] for c in call.call_args_list]
+        self.assertIn("repos/o/r/pulls", endpoints)
+        self.assertIn("repos/o/r/issues/7/labels", endpoints)
 
 
 if __name__ == "__main__":
