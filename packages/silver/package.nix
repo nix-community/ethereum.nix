@@ -30,8 +30,10 @@ rustPlatform.buildRustPackage rec {
 
   cargoHash = "sha256-P4NT+ltmIDdr+1tecXEb4NuF6tWMxUgfvT7IKDi+GhA=";
 
-  # .git is stripped in postFetch; the build script embeds this commit in the
-  # build info instead of reading it from git.
+  # .git is stripped in postFetch; the build script embeds this commit and the
+  # release tag (shown by --version) in the build info instead of reading them
+  # from git.
+  env.SILVER_RELEASE_TAG = "v${version}";
   preBuild = ''
     export SILVER_BUILD_COMMIT=$(cat COMMIT)
 
