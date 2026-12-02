@@ -209,6 +209,11 @@ let
       mkdir -p $out/lib $out/include
       cp arbitrator/target/release/libstylus.a $out/lib/
 
+      # Go >= 1.27.4 rejects cgo linker inputs carrying LLVM bitcode sections
+      # ("disallowed LTO section"); the Rust std objects bundled into the
+      # staticlib embed them, and native linking does not need them.
+      $OBJCOPY --remove-section=.llvmbc --remove-section=.llvmcmd $out/lib/libstylus.a
+
       # Create probestack stub - Rust's libstylus.a references __rust_probestack
       # which isn't available when linking into non-Rust binaries (Go via CGO)
       $CC -c ${./probestack.S} -o probestack.o
