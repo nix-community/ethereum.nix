@@ -7,20 +7,21 @@
   lib,
   libelf,
   nix-update-script,
+  stdenv,
   versionCheckHook,
 }:
 buildGoModule rec {
   pname = "prysm";
-  version = "7.3.1";
+  version = "7.3.2";
 
   src = fetchFromGitHub {
     owner = "prysmaticlabs";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-hdqgPddLzbvzcdYVGHuDs2g0m3qR26e0eg+D/f3uFS4=";
+    hash = "sha256-E4H6PD5WZXyNxGIVz24agP2VqzwF4B7Y6YQ3t+xl3dg=";
   };
 
-  vendorHash = "sha256-Qy/Gf52UXgk09996IYxciwNHHG2XPEDpHK4SAR3MVKo=";
+  vendorHash = "sha256-EJDXoEqgqhwTvg9aGAQvI6sdmA9JRhYKR10YfldqokM=";
 
   buildInputs = [
     bls_1_86
@@ -30,6 +31,18 @@ buildGoModule rec {
   ];
 
   preBuild = ''
+    # Go >= 1.27.4 refuses .syso files that are ar archives ("archive not
+    # allowed as .syso"); hashtree ships its kernels that way. Merge this
+    # platform's archive members into a single relocatable object.
+    syso=vendor/github.com/OffchainLabs/hashtree/hashtree_${stdenv.hostPlatform.go.GOOS}_${stdenv.hostPlatform.go.GOARCH}.syso
+    if [ "$(head -c 8 "$syso")" = '!<arch>' ]; then
+      members=$(mktemp -d)
+      (cd "$members" && $AR x "$OLDPWD/$syso")
+      chmod u+w "$(dirname "$syso")"
+      rm -f "$syso"
+      $LD -r -o "$syso" "$members"/*.o
+    fi
+
     # Set up C-KZG and blst environment variables for Go bindings
     export CGO_CFLAGS="-I${ckzg}/include -I${ckzg}/src -I${blst}/include"
     export CGO_LDFLAGS="-L${ckzg}/lib -lckzg"

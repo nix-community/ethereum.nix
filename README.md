@@ -95,6 +95,16 @@ This project is developed entirely in [Nix Flakes](https://wiki.nixos.org/wiki/F
 ### Consensus Clients
 
 <details>
+<summary><strong>ethlambda</strong> - Minimalist and fast Ethereum consensus client by LambdaClass, for the Beacon and Lean chains</summary>
+
+- **Source**: source
+- **License**: MIT
+- **Homepage**: https://github.com/lambdaclass/ethlambda
+- **Usage**: `nix run github:nix-community/ethereum.nix#ethlambda -- --help`
+- **Nix**: [packages/ethlambda/package.nix](packages/ethlambda/package.nix)
+
+</details>
+<details>
 <summary><strong>grandine</strong> - High performance Ethereum consensus client</summary>
 
 - **Source**: binary
@@ -142,6 +152,16 @@ This project is developed entirely in [Nix Flakes](https://wiki.nixos.org/wiki/F
 - **Homepage**: https://github.com/prysmaticlabs/prysm
 - **Usage**: `nix run github:nix-community/ethereum.nix#prysm -- --help`
 - **Nix**: [packages/prysm/package.nix](packages/prysm/package.nix)
+
+</details>
+<details>
+<summary><strong>silver</strong> - Ethereum consensus client by Gattaca</summary>
+
+- **Source**: source
+- **License**: MIT
+- **Homepage**: https://github.com/gattaca-com/silver
+- **Usage**: `nix run github:nix-community/ethereum.nix#silver -- --help`
+- **Nix**: [packages/silver/package.nix](packages/silver/package.nix)
 
 </details>
 <details>
