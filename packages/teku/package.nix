@@ -12,11 +12,11 @@
 }:
 stdenv.mkDerivation rec {
   pname = "teku";
-  version = "26.11.0";
+  version = "26.11.1";
 
   src = fetchurl {
     url = "https://artifacts.consensys.net/public/${pname}/raw/names/${pname}.tar.gz/versions/${version}/${pname}-${version}.tar.gz";
-    hash = "sha256-Ts3I/vYia9BffCpPMzj7U/WyD+t3ZG5HWMUNq88iPFs=";
+    hash = "sha256-E3b3xbHOa+BdskxgvBSi0TpueoaKgHhpXG8YGb9061w=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

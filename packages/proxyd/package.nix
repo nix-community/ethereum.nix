@@ -6,13 +6,13 @@
 }:
 buildGoModule rec {
   pname = "proxyd";
-  version = "4.38.0";
+  version = "4.40.0";
 
   src = fetchFromGitHub {
     owner = "ethereum-optimism";
     repo = "infra";
     rev = "proxyd/v${version}";
-    hash = "sha256-7lzOKBUYy7nOgvQ2wV49ISX9Ny1TNiOtXWD8suLS5gA=";
+    hash = "sha256-FCjro9rcwBKTIKyK2amn7R0SIt7JiiN06tHut2pb5PI=";
   };
 
   sourceRoot = "${src.name}/proxyd";
