@@ -11,13 +11,13 @@
 }:
 buildDotnetModule rec {
   pname = "nethermind";
-  version = "2.2.2";
+  version = "2.3.0";
 
   src = fetchFromGitHub {
     owner = "NethermindEth";
     repo = pname;
     rev = version;
-    hash = "sha256-AJrME/N+uUXOxiH4h0E7+5Qr0tck60IBVGXrhFVMSmg=";
+    hash = "sha256-LBAXhXqMkO9c9cyZWZBbHfXML00v91G8NvoTDbXsOjI=";
     fetchSubmodules = true;
   };
 
@@ -42,8 +42,8 @@ buildDotnetModule rec {
     "nethermind"
   ];
 
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_11_0;
 
   passthru = {
     category = "Execution Clients";
