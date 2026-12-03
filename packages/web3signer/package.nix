@@ -8,11 +8,11 @@
 }:
 stdenv.mkDerivation rec {
   pname = "web3signer";
-  version = "26.11.0";
+  version = "26.12.0";
 
   src = fetchzip {
     url = "https://github.com/Consensys/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
-    hash = "sha256-QMJFhmv0tyFfdlx0P2Skr0JCsHZi3yYBdWRh/6zcpWI=";
+    hash = "sha256-lHnccPFWDH+qfthpOLa4/isqeSqroIpZq36fY5/kOuY=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
