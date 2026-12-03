@@ -64,8 +64,13 @@ stdenv.mkDerivation rec {
     # instead of relying on svm to download solc
     mkdir -p src/contracts
 
+    # foundry >= 1.10 no longer infers this remapping from the nested
+    # libraries; pin what 1.9 inferred for the v07 EntryPoint imports.
+    ozRemapping="@openzeppelin/contracts/=lib/openzeppelin-contracts-v5.0.2/contracts/"
+
     # Build PimlicoSimulations
     forge build --root contracts --evm-version london \
+      --remappings "$ozRemapping" \
       --out ../src/contracts/ src/PimlicoSimulations.sol \
       --use ${solc}/bin/solc || true
 
@@ -82,6 +87,7 @@ stdenv.mkDerivation rec {
     do
       if [ -f "contracts/$contract" ]; then
         forge build --root contracts \
+          --remappings "$ozRemapping" \
           --out ../src/contracts/ "$contract" \
           --use ${solc}/bin/solc || true
       fi

@@ -7,19 +7,19 @@
 }:
 buildGoModule rec {
   pname = "op-proposer";
-  version = "1.17.1";
+  version = "1.18.0";
 
   src = fetchFromGitHub {
     owner = "ethereum-optimism";
     repo = "optimism";
     rev = "op-proposer/v${version}";
-    hash = "sha256-srMOEMd0OomoUD9+BaVTQNSfo1Jq4Dll8oeWTi4LONU=";
+    hash = "sha256-fLbpDrwd/UGpBVAk4K3gRxjaS/hGSmBdd1gUXNHdFxs=";
   };
 
   sourceRoot = "${src.name}/op-proposer";
 
   proxyVendor = true;
-  vendorHash = "sha256-7lDR3M+I3cmjcjQr1wKzrljFw5drqYAbh7QO/DkhvPk=";
+  vendorHash = "sha256-miz5GT2XzawSV36fvkPvbUiNrrvyPijdxaJ//JHuT3c=";
 
   subPackages = [ "cmd" ];
 
