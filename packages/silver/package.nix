@@ -14,13 +14,13 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "silver";
-  version = "0.1.0-alpha.23";
+  version = "0.1.0-alpha.24";
 
   src = fetchFromGitHub {
     owner = "gattaca-com";
     repo = "silver";
     tag = "v${version}";
-    hash = "sha256-5ycSFU28DRyjpTkOEr1v21391PndpMmky34twj1S4N8=";
+    hash = "sha256-+r6LKmTUzqUFiN8DsqSt6xG3scRdDPBhsARHAb4iUOI=";
     leaveDotGit = true;
     postFetch = ''
       git -C "$out" rev-parse --short=7 HEAD > "$out/COMMIT"
@@ -28,10 +28,12 @@ rustPlatform.buildRustPackage rec {
     '';
   };
 
-  cargoHash = "sha256-T5vDsRgSyOHAAcXBpOQW1RG9YEuHAtMUqqGLXCVscy8=";
+  cargoHash = "sha256-P4NT+ltmIDdr+1tecXEb4NuF6tWMxUgfvT7IKDi+GhA=";
 
-  # .git is stripped in postFetch; the build script embeds this commit in the
-  # build info instead of reading it from git.
+  # .git is stripped in postFetch; the build script embeds this commit and the
+  # release tag (shown by --version) in the build info instead of reading them
+  # from git.
+  env.SILVER_RELEASE_TAG = "v${version}";
   preBuild = ''
     export SILVER_BUILD_COMMIT=$(cat COMMIT)
 
