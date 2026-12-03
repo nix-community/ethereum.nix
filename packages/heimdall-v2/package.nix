@@ -6,16 +6,16 @@
 }:
 buildGoModule rec {
   pname = "heimdall-v2";
-  version = "0.14.0";
+  version = "0.14.2";
 
   src = fetchFromGitHub {
     owner = "0xPolygon";
     repo = "heimdall-v2";
     rev = "v${version}";
-    hash = "sha256-RaPr6AHTLFlDgBDgDStJPfXeF5XNMAPP7nBjE0rffBA=";
+    hash = "sha256-Qe1PeF3cpxMaXLX4k/0o8RkmIDUbseCtHzOD6akofpc=";
   };
 
-  vendorHash = "sha256-NMgotO8jC9G9LHSVsfDsGOwru0FNPRifCvKfbeeTvSs=";
+  vendorHash = "sha256-clrpPSfG5GIIRGO0BkhsL+y+pwQmZSkj5JIBOZhb36s=";
 
   subPackages = [ "cmd/heimdalld" ];
 
