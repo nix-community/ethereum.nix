@@ -91,6 +91,16 @@ This project is developed entirely in [Nix Flakes](https://wiki.nixos.org/wiki/F
 - **Nix**: [packages/reth/package.nix](packages/reth/package.nix)
 
 </details>
+<details>
+<summary><strong>xone</strong> - Rust execution client for the XDC Network</summary>
+
+- **Source**: source
+- **License**: Check package
+- **Homepage**: https://xone.sh
+- **Usage**: `nix run github:nix-community/ethereum.nix#xone -- --help`
+- **Nix**: [packages/xone/package.nix](packages/xone/package.nix)
+
+</details>
 
 ### Consensus Clients
 
