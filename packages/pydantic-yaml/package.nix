@@ -5,7 +5,7 @@
 }:
 python3.pkgs.buildPythonPackage rec {
   pname = "pydantic-yaml";
-  version = "1.8.0";
+  version = "1.8.1";
 
   pyproject = true;
 
@@ -13,7 +13,7 @@ python3.pkgs.buildPythonPackage rec {
     owner = "NowanIlfideme";
     repo = "pydantic-yaml";
     tag = "v${version}";
-    hash = "sha256-H4qRYfAGDUhD0pHb+Z5Pi13sXyxv6x+JnW7zPNYHW4s=";
+    hash = "sha256-sbrV+Si6lLxS2ux1KQCikvgjAwVgvee4cecrvQ6+Aek=";
   };
 
   postPatch = ''
