@@ -12,13 +12,13 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "ethlambda";
-  version = "2.0.0";
+  version = "2.0.1";
 
   src = fetchFromGitHub {
     owner = "lambdaclass";
     repo = "ethlambda";
     tag = "v${version}";
-    hash = "sha256-AoEUsz2CC8bec/y4tg4ldqlhO4rxq9dHTPLDx3CGzHs=";
+    hash = "sha256-S2WgTrjHXpPqNXV9Ahca1GI/e1ETLNjhdqgrUpfAcKY=";
     leaveDotGit = true;
     postFetch = ''
       git -C "$out" rev-parse HEAD > "$out/COMMIT"
@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
     '';
   };
 
-  cargoHash = "sha256-cXYcnjK+U73pbFAYOPdqLdxc+JLE0HOyPorNTMEBd3c=";
+  cargoHash = "sha256-94pKzrjivSnO644CChzTfGIht+190GTUQwzh/Jx2LxM=";
 
   # .git is stripped in postFetch, so vergen-git2 cannot read these. The
   # client version embeds the channel (branch, or "stable" for releases) and
