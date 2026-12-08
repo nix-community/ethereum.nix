@@ -12,13 +12,13 @@
 }:
 buildGoModule rec {
   pname = "prysm";
-  version = "7.3.3";
+  version = "7.4.0";
 
   src = fetchFromGitHub {
     owner = "prysmaticlabs";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-OSvDCtS1jjyZL0HqhNEPXpkidPDbnWsVQe1YJpQjok0=";
+    hash = "sha256-k5FS28Bodg6E5xyEIv8EAT3VBOV/gpuzESAuqafcH+M=";
   };
 
   vendorHash = "sha256-EJDXoEqgqhwTvg9aGAQvI6sdmA9JRhYKR10YfldqokM=";
