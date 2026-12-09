@@ -20,13 +20,13 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "reth";
-  version = "2.12.0";
+  version = "2.12.1";
 
   src = fetchFromGitHub {
     owner = "paradigmxyz";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-C8U19/d85qLmbYdW7p5O53SDG3C7SePkdf1yiczjudI=";
+    hash = "sha256-93Z1KT/iCcuBSaVddAVZuhz/w50Ger8M+fEvxfsQO8U=";
     leaveDotGit = true;
     postFetch = ''
       git -C "$out" rev-parse HEAD > "$out/COMMIT"
