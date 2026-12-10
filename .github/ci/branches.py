@@ -126,8 +126,10 @@ def file_changes(state, cwd=None):
     return changes
 
 
-def api(endpoint, payload=None):
+def api(endpoint, payload=None, method=None):
     args = ["gh", "api", endpoint]
+    if method:
+        args += ["--method", method]
     if payload is not None:
         args += ["--input", "-"]
     response = json.loads(
@@ -170,28 +172,34 @@ def publish(state, changes, title, repo, call=api):
     return result["data"]["createCommitOnBranch"]["commit"]["oid"]
 
 
-def ensure_pr(state, title, repo, sha):
-    prs = json.loads(
-        run(
-            "gh",
-            "pr",
-            "list",
-            "--repo",
-            repo,
-            "--head",
-            state["branch"],
-            "--state",
-            "open",
-            "--json",
-            "number",
-        ).stdout
+BOT = "nix-flake-auto-update[bot]"
+
+
+def stale_title(pr, name, title):
+    """A bot title like "geth: 1.0 -> 1.1" that a newer version superseded.
+
+    Titles a human edited no longer match the pattern and are kept.
+    """
+    return (
+        pr["user"]["login"] == BOT
+        and pr["title"] != title
+        and re.fullmatch(rf"{re.escape(name)}: \S+ -> \S+", pr["title"]) is not None
     )
+
+
+def ensure_pr(state, title, repo, sha, name, call=api):
+    owner = repo.split("/")[0]
+    prs = call(f"repos/{repo}/pulls?head={owner}:{state['branch']}&state=open")
     if prs:
-        number = str(prs[0]["number"])
-        # Preserve human descriptions and titles on existing PRs.
+        pr = prs[0]
+        number = str(pr["number"])
+        # Squash merges use the PR title as the commit message, so a refreshed
+        # branch must not keep the version from its first commit.
+        if stale_title(pr, name, title):
+            call(f"repos/{repo}/pulls/{number}", {"title": title}, method="PATCH")
     else:
         body = f"Automated update. Existing branch corrections are preserved.\n\nCommit: `{sha}`"
-        result = api(
+        result = call(
             f"repos/{repo}/pulls",
             {
                 "title": title,
@@ -206,7 +214,7 @@ def ensure_pr(state, title, repo, sha):
             for s in os.environ.get("PR_LABELS", "dependencies,automated").split(",")
             if s.strip()
         ]
-        api(f"repos/{repo}/issues/{number}/labels", {"labels": labels})
+        call(f"repos/{repo}/issues/{number}/labels", {"labels": labels})
     return number
 
 
@@ -233,7 +241,7 @@ def main():
         title = "README: regenerate package documentation"
     repo = os.environ["GITHUB_REPOSITORY"]
     sha = publish(state, changes, title, repo)
-    print(f"Published {sha}; PR #{ensure_pr(state, title, repo, sha)}")
+    print(f"Published {sha}; PR #{ensure_pr(state, title, repo, sha, args.name)}")
 
 
 if __name__ == "__main__":
