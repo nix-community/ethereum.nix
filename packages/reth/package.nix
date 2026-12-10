@@ -20,13 +20,13 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "reth";
-  version = "2.11.0";
+  version = "2.12.1";
 
   src = fetchFromGitHub {
     owner = "paradigmxyz";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-DZL2bDxCvzYIC3cHQbT9loo0tX/UYLjaTPwXNalVj5k=";
+    hash = "sha256-93Z1KT/iCcuBSaVddAVZuhz/w50Ger8M+fEvxfsQO8U=";
     leaveDotGit = true;
     postFetch = ''
       git -C "$out" rev-parse HEAD > "$out/COMMIT"
@@ -65,8 +65,7 @@ rustPlatform.buildRustPackage rec {
     lockFile = "${src}/Cargo.lock";
     outputHashes = {
       "bedrock-assertions-0.1.0" = "sha256-mYq11aX8QUOrWBfypD+xZGeWg1a9vGjRiUokjCMovWQ=";
-      "evm2-0.1.0" = "sha256-T848lt3vrDVWq8JoMtv2JMkIyryB18+0r0cEC2KSDAQ=";
-      "reth-codecs-0.8.2" = "sha256-xUGM6YD5A8aWrTD0+hATmL4aeMJ4nQGuS/FLbucTV2U=";
+      "shuttle-0.9.10" = "sha256-up4833E2QVPTgQ2MMUP2KwSaRAVWZ8m4RxEqVGB470o=";
     };
   };
 
