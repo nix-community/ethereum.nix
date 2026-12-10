@@ -8,13 +8,13 @@
 }:
 buildGoModule rec {
   pname = "bor";
-  version = "2.11.2";
+  version = "2.13.0";
 
   src = fetchFromGitHub {
     owner = "maticnetwork";
     repo = "bor";
     rev = "v${version}";
-    hash = "sha256-AeoaOm1Q90e0+knbD7UF/08r/5FBtjiRLxIsmKZX2Do=";
+    hash = "sha256-yxc/AgSUyxwC4Iu/sW8gC037KnyMw4lKyEcQFYSTstA=";
   };
 
   proxyVendor = true;
