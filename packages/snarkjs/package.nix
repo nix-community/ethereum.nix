@@ -7,16 +7,16 @@
 }:
 buildNpmPackage rec {
   pname = "snarkjs";
-  version = "0.7.6";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "iden3";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-9+sph+mca5ToC8l4l3hDdT0jLLeY7fuQi5lbH/BUHOQ=";
+    hash = "sha256-cscO2O6ONsj2z6Cc8aSQdSaWgB3Enkq7zYmGuAXBzZs=";
   };
 
-  npmDepsHash = "sha256-UfaB+aExi0kSjqiCFErvwTlK9hdq7kxtDUIzNxPx2Uc=";
+  npmDepsHash = "sha256-NhQETZYtRR9RDTMOnLq6mZdZRmHWg8YVmtKq1LdJOFk=";
 
   passthru = {
     category = "Development Tools";
