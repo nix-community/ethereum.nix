@@ -8,13 +8,13 @@
 }:
 buildGoModule rec {
   pname = "charon";
-  version = "1.11.4";
+  version = "1.11.5";
 
   src = fetchFromGitHub {
     owner = "ObolNetwork";
     repo = "${pname}";
     rev = "refs/tags/v${version}";
-    hash = "sha256-cg6bjynnYqfES7cytXxtw1ZwS1GtVpQepgTGZmHFecs=";
+    hash = "sha256-h72XPHi+D9kPi2aF7LFgg0btpEfrvT/MEN8ysYxBEww=";
   };
 
   # Use the module cache instead of `go mod vendor`, which strips the prebuilt
