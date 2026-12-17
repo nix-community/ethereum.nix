@@ -35,16 +35,16 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "foundry";
-  version = "1.10.1";
+  version = "1.11.0";
 
   src = fetchFromGitHub {
     owner = "foundry-rs";
     repo = "foundry";
     tag = "v${version}";
-    hash = "sha256-fYdrriUXxHKoERfUeandzZqAByVNt4zh3+pmNQdx0YU=";
+    hash = "sha256-p1+X5vkSpYruw+rZWcwDxaNlkbaf5HmNp43zOfR2OQc=";
   };
 
-  cargoHash = "sha256-jteSk+OwEMQkYZWhBIDXtXZOFlW8KK5Z3Yuu0xuQpq0=";
+  cargoHash = "sha256-djooREC0cLtzEs5THAZ6WL9T4c9LyAtt5T7/P26bT0E=";
 
   nativeBuildInputs = [
     pkg-config
