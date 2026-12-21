@@ -12,11 +12,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: rec {
   pname = "besu";
-  version = "26.11.3";
+  version = "26.12.1";
 
   src = fetchurl {
     url = "https://github.com/hyperledger/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
-    hash = "sha256-tyVm2znv+HNi6FC8flEZKsv8zUuC0lE05zLALUdZd+0=";
+    hash = "sha256-R4P2PHK1NPiUlCZ1E7fh0l1MSrZJmgLJyS5sKhELbfI=";
   };
 
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ jemalloc ];
