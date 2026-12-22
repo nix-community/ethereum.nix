@@ -18,6 +18,10 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -32,6 +36,9 @@
           "x86_64-linux"
         ];
         nixpkgs.config.allowUnfree = true;
+        nixpkgs.overlays = [
+          (import inputs.rust-overlay)
+        ];
       };
     in
     blueprintOutputs

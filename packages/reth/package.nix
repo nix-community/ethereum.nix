@@ -2,6 +2,7 @@
   aws-lc,
   fetchFromGitHub,
   lib,
+  pkgs,
   stdenv,
   libffi,
   libgit2,
@@ -18,7 +19,14 @@
   zlib,
   zstd,
 }:
-rustPlatform.buildRustPackage rec {
+let
+  toolchain = pkgs.rust-bin.stable."1.100.1".default;
+  customRustPlatform = pkgs.makeRustPlatform {
+    cargo = toolchain;
+    rustc = toolchain;
+  };
+in
+customRustPlatform.buildRustPackage rec {
   pname = "reth";
   version = "2.12.1";
 
