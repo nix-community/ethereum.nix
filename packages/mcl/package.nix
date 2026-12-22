@@ -12,13 +12,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "mcl";
-  version = "4.48";
+  version = "4.49";
 
   src = fetchFromGitHub {
     owner = "herumi";
     repo = "mcl";
     rev = "v${version}";
-    hash = "sha256-+CeXrH/OvD3u3K1gX78+8vZ++/77gYES8BB3zuBgH4E=";
+    hash = "sha256-uDqlsSidG11DYAPcowHu3nRXsl8TDY0d+7QyyUVBYj4=";
   };
 
   nativeBuildInputs = [ cmake ] ++ (lib.optionals (system == "aarch64-linux") [ clang ]);
