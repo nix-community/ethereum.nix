@@ -2,6 +2,7 @@
   aws-lc,
   fetchFromGitHub,
   lib,
+  pkgs,
   stdenv,
   libffi,
   libgit2,
@@ -15,10 +16,18 @@
   pkg-config,
   rustPlatform,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
   zlib,
   zstd,
 }:
-rustPlatform.buildRustPackage rec {
+let
+  toolchain = pkgs.rust-bin.stable."1.100.1".default;
+  customRustPlatform = pkgs.makeRustPlatform {
+    cargo = toolchain;
+    rustc = toolchain;
+  };
+in
+customRustPlatform.buildRustPackage rec {
   pname = "reth";
   version = "2.12.1";
 
@@ -88,6 +97,9 @@ rustPlatform.buildRustPackage rec {
     zstd
   ];
 
+  nativeCheckInputs = [
+    writableTmpDirAsHomeHook # reth attempts to write to ~/.cache/reth in some tests
+  ];
   # Some tests fail due to I/O that is unfriendly with nix sandbox.
   checkFlags = [
     "--skip=builder::tests::block_number_node_config_test"
@@ -103,7 +115,7 @@ rustPlatform.buildRustPackage rec {
     "--skip=dump_genesis_sepolia_valid_json"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # Tests added in 2.6.0 that fail on Darwin with PermissionDenied
+    # Tests added in 2.6.0 that fail on Darwin with PermissionDenied/Operation not permitted
     "--skip=download"
   ];
 
