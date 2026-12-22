@@ -16,6 +16,7 @@
   pkg-config,
   rustPlatform,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
   zlib,
   zstd,
 }:
@@ -96,6 +97,9 @@ customRustPlatform.buildRustPackage rec {
     zstd
   ];
 
+  nativeCheckInputs = [
+    writableTmpDirAsHomeHook # reth attempts to write to ~/.cache/reth in some tests
+  ];
   # Some tests fail due to I/O that is unfriendly with nix sandbox.
   checkFlags = [
     "--skip=builder::tests::block_number_node_config_test"
