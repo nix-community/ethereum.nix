@@ -115,7 +115,7 @@ customRustPlatform.buildRustPackage rec {
     "--skip=dump_genesis_sepolia_valid_json"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # Tests added in 2.6.0 that fail on Darwin with PermissionDenied
+    # Tests added in 2.6.0 that fail on Darwin with PermissionDenied/Operation not permitted
     "--skip=download"
   ];
 
