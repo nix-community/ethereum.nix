@@ -34,24 +34,23 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "lighthouse";
-  version = "8.3.3";
+  version = "9.0.0";
 
   src = fetchFromGitHub {
     owner = "sigp";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-K1CC1tfB8xuEF9IxIHrk4UFH0f0SyXRYaZcdtU08Jv0=";
+    hash = "sha256-Y5zxc2qXBGgNlfqpXgbc65UmEV0qr24YNoicRM/Zrv8=";
   };
 
   cargoLock = {
     lockFile = "${src}/Cargo.lock";
     outputHashes = {
       "ethereum_ssz-0.10.4" = "sha256-mnoExiIEiurjK2F1C4BRe7ATqO3n53yhuZjLd5hqpS0=";
-      "libmdbx-0.1.4" = "sha256-ONp4uPkVCN84MObjXorCZuSjnM6uFSMXK1vdJiX074o=";
-      "libp2p-0.58.0" = "sha256-HFrQZcJLiTCjBRcXP95ZoMDr0lSrFeVdBwIgBfyaW8s=";
+      "libp2p-0.58.0" = "sha256-4DPEpHJn3Z02Fadrb2ultHd0wc3ZsaMjGnT9Zfbe72o=";
       "lmdb-rkv-0.14.0" = "sha256-sxmguwqqcyOlfXOZogVz1OLxfJPo+Q0+UjkROkbbOCk=";
       "milhouse-0.9.0" = "sha256-pcoXhOkqjypqwyiDHB5E/dTwy01GBhD/ze+vt90u1qM=";
-      "ssz_types-0.14.1" = "sha256-S1KL21Lc0eFaYB4Ehlrpy9tj2rU+iNR6ELx2nuCJa+g=";
+      "ssz_types-0.14.1" = "sha256-I2KS0jXp8jfudIaSe+SskW1n2yJRxvrUPFN72raeTwY=";
       "tree_hash-0.12.1" = "sha256-pUbQkTm/P4bC63E9gNIksV3rhbr6TvIOS9uU61lCK2Y=";
       "warp-0.4.2" = "sha256-lzpWpI5a6JRdkU0oCUoYQAjXB1uKfPViMrRK/C79MxA=";
       "xdelta3-0.1.5" = "sha256-mWVRIsW/LsiZzQ/ITImb1i6an4EcYy0c1KhQvywhHxQ=";
