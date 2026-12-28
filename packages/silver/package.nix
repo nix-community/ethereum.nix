@@ -14,13 +14,13 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "silver";
-  version = "0.1.0-alpha.32";
+  version = "0.1.0-alpha.33";
 
   src = fetchFromGitHub {
     owner = "gattaca-com";
     repo = "silver";
     tag = "v${version}";
-    hash = "sha256-ov8uo3X7iOMwPcabEDvsUY22TUPnL/pYev3j/IWTJkk=";
+    hash = "sha256-bRrwFEPe6CIh8Fs4zn++zXek1ERX77GlLCiFSgpuY4g=";
     leaveDotGit = true;
     postFetch = ''
       git -C "$out" rev-parse --short=7 HEAD > "$out/COMMIT"
@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
     '';
   };
 
-  cargoHash = "sha256-r33Mq92OGlHVdGlYWTKbdVyOJ/DX+0wXqhK2l9c6XXc=";
+  cargoHash = "sha256-bcNtXNyrMAC8dBr44yj7502ji87XiUz7Qtbf6P9sQdY=";
 
   # .git is stripped in postFetch; the build script embeds this commit and the
   # release tag (shown by --version) in the build info instead of reading them
