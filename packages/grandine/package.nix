@@ -12,7 +12,7 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "grandine";
-  version = "2.0.6";
+  version = "3.0.0";
 
   src = fetchurl {
     inherit (metadata) url hash;
