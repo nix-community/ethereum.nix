@@ -8,16 +8,16 @@
 }:
 buildGo127Module rec {
   pname = "rocketpool";
-  version = "1.25.4";
+  version = "1.26.0";
 
   src = fetchFromGitHub {
     owner = "rocket-pool";
     repo = "smartnode";
     rev = "v${version}";
-    hash = "sha256-aEtut9kLGu08QULjQqODBzlku6NEakRIK8M3vQrqb4w=";
+    hash = "sha256-d8picA/aH39OJ5GhKns31O0ekzBxHhODbTyChH6BAng=";
   };
 
-  vendorHash = "sha256-l83v7Ke9fHIeUQs796L0r6K6dQhy0QFSR1A+KGPMutU=";
+  vendorHash = "sha256-/RFwbyS3KLh2ZUdiRbMgUxDtiFP0rgdRxGTFtztu/+0=";
 
   proxyVendor = true;
 

@@ -6,16 +6,16 @@
 }:
 buildGo127Module rec {
   pname = "rocketpool";
-  version = "1.25.4";
+  version = "1.26.0";
 
   src = fetchFromGitHub {
     owner = "rocket-pool";
     repo = "smartnode";
     rev = "v${version}";
-    hash = "sha256-aEtut9kLGu08QULjQqODBzlku6NEakRIK8M3vQrqb4w=";
+    hash = "sha256-d8picA/aH39OJ5GhKns31O0ekzBxHhODbTyChH6BAng=";
   };
 
-  vendorHash = "sha256-4l+R2U70gHaD89ex24KS4vKdXRpWTMLcq9vmG6Ug18g=";
+  vendorHash = "sha256-HVB0mvMlijwPtiqkTxinYGsOQjlng3DFxMWC0dhlDl0=";
 
   subPackages = [ "rocketpool-cli" ];
 
