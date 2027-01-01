@@ -13,17 +13,17 @@
 }:
 buildGoModule rec {
   pname = "erigon";
-  version = "3.9.0";
+  version = "3.9.1";
 
   src = fetchFromGitHub {
     owner = "erigontech";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-32EjEbj0uxdo4gyN+i89E2fGDXztT40A2qi1BXyRgHU=";
+    hash = "sha256-46oY7dfR7Wt5AyUMzbZzkJoK1vlSOm/5sSQTr6cRgok=";
     fetchSubmodules = true;
   };
 
-  vendorHash = "sha256-H9okr5SsvMlq+ONDVVZ97KnSSpAFi1hN5EpVpSVSQho=";
+  vendorHash = "sha256-/N9GNDmAcxt2fWx0CD0raxt4eNLk2NKWjxPx4VVn9sU=";
   proxyVendor = true;
 
   # Silkworm's .so fails to find libgmp when linking
