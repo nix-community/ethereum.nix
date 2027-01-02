@@ -11,13 +11,13 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "helios";
-  version = "0.12.1";
+  version = "0.12.2";
 
   src = fetchFromGitHub {
     owner = "a16z";
     repo = "helios";
     rev = version;
-    hash = "sha256-EDJUec0/gWKatzP1ExShY2G8iZQ/MDPGEWIKpA+Gbb8=";
+    hash = "sha256-Z+V1+nBxIRAG9F0xXe1t2o3k7uNT7st7hw0enM9PaHs=";
   };
 
   cargoLock = {
