@@ -6,13 +6,13 @@
   nix-update-script,
 }:
 let
-  version = "0.2.1";
+  version = "0.2.2";
 
   src = fetchFromGitHub {
     owner = "ethpandaops";
     repo = "tracoor";
     rev = "v${version}";
-    hash = "sha256-ptD4fjn8owDb9zHFnnfPbyUn+uxM6oBb9VaxpqGpvc0=";
+    hash = "sha256-Df0qkXst6DpqoBtHpbLZlZD0fu2oHGjI5eDr6DKv450=";
   };
 
   ui = buildNpmPackage {
