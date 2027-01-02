@@ -10,12 +10,12 @@
   versionCheckHook,
 }:
 let
-  version = "26.11.2";
+  version = "26.12.0";
   src = fetchFromGitHub {
     owner = "status-im";
     repo = "nimbus-eth2";
     rev = "v${version}";
-    hash = "sha256-EZCJojFWsf6i8tzHNmSKaskSWZ6XZq5PqHbeSEtwWBQ=";
+    hash = "sha256-8l5v6fVjkNBKDaRIFYMSAqQR6277G0WW2X3uaIXFFDs=";
     fetchSubmodules = true;
   };
   targets = [
