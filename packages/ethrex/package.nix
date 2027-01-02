@@ -13,7 +13,7 @@
 }:
 let
   pname = "ethrex";
-  version = "33.0.0";
+  version = "35.0.0";
 
   # sp1-prover's build.rs downloads this verification-key map from S3 at build
   # time; the nix sandbox has no network. Fetch it as a fixed-output derivation
@@ -29,7 +29,7 @@ let
     owner = "lambdaclass";
     repo = "ethrex";
     rev = "v${version}";
-    hash = "sha256-1wMIfEWCwVgv1E0u/yEqVPOQSTPt9asZRalub+Cp3VE=";
+    hash = "sha256-VUIgAdnzaxsBMfJB1G9DNNcWrieE49X08h7bG9qXXK8=";
   };
 
   # Upstream's Cargo.lock no longer has name-version collisions between
@@ -50,7 +50,9 @@ let
       lockFile = ./Cargo.lock;
       outputHashes = {
         "agg_mode_sdk-0.1.0" = "sha256-19sernICnubqIVIsdt9/oLxq0Ki+BBHA/Hl+yTg6oTw=";
+        "ethrexdb-0.5.0" = "sha256-vfgE4hRyX/U0e8FP9SqZuQoaaRcamfdwcEG7e/0ktZo=";
         "lambdaworks-crypto-0.12.0" = "sha256-4vgW/O85zVLhhFrcZUwcPjavy/rRWB8LGTabAkPNrDw=";
+        "librocksdb-sys-0.17.3+10.4.2" = "sha256-zIzusDIDvUS5rfmBCrsX1WNkOG+L8YruFCUt0gOHuMw=";
         "openvm-1.4.1" = "sha256-alW8dZO7Lw3jQ/4W9DO19+1B/RA2PMc0GSOOnI8T9dY=";
         "openvm-kzg-0.2.0-alpha" = "sha256-nLk0cqKW1IVdWNKm86ZkdSBEt1+kRYeth3xlfI74x28=";
         "p3-field-0.1.0" = "sha256-KYPhsvXaoQxUM6JH9CpDrVGccOEITp05zbCECa+jOQg=";
