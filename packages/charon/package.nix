@@ -8,13 +8,13 @@
 }:
 buildGoModule rec {
   pname = "charon";
-  version = "1.11.4";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "ObolNetwork";
     repo = "${pname}";
     rev = "refs/tags/v${version}";
-    hash = "sha256-cg6bjynnYqfES7cytXxtw1ZwS1GtVpQepgTGZmHFecs=";
+    hash = "sha256-U/6sD4LfLq6dZwWcmjw7hztVspp+aytYfEPhoYEiSvQ=";
   };
 
   # Use the module cache instead of `go mod vendor`, which strips the prebuilt
@@ -22,7 +22,7 @@ buildGoModule rec {
   # github.com/pk910/hashtree-bindings since 1.10, as they live in directories
   # without Go source files.
   proxyVendor = true;
-  vendorHash = "sha256-a6Fu7Q3zNux5vCI+F5KsDlZjbkjtFocAPyFWZMhxgeI=";
+  vendorHash = "sha256-FtQCY41ab1JA6/368KV34m2nXubrXd5DNs4IAwta/9I=";
 
   buildInputs = [
     bls_1_86
