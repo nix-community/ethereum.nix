@@ -14,17 +14,23 @@
       <stop offset="0" stop-color="#7ebae4" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#7ebae4" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" id="nix-gradient-dark" x1="-319.9999999999999" x2="127.99999999999996" y1="-554.2562584220408" y2="221.70250336881628">
+      <stop offset="0%" stop-color="#3e5993"/>
+      <stop offset="25%" stop-color="#4564a5"/>
+      <stop offset="100%" stop-color="#4d6fb7"/>
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" id="nix-gradient-light" x1="-319.9999999999999" x2="127.99999999999996" y1="-554.2562584220408" y2="221.70250336881628">
+      <stop offset="0%" stop-color="#6d9bbc"/>
+      <stop offset="25%" stop-color="#72a9cf"/>
+      <stop offset="100%" stop-color="#77b6e1"/>
+    </linearGradient>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.07"/>
     </pattern>
-    <g id="lambda">
-      <path d="M -11 -20 L 12 22 M 1 1 L -12 22" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
   </defs>
 
   <style>
     .float { animation: float 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .spin { animation: spin 40s linear infinite; transform-box: fill-box; transform-origin: center; }
     .breathe { animation: breathe 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .block { animation: lit 4.8s ease-in-out infinite; }
     .b2 { animation-delay: 0.8s; }
@@ -37,12 +43,11 @@
     .title .dot { fill: #7ebae4; }
     .tagline { font: 400 22px "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #c3c8f0; }
     @keyframes float { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
-    @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes breathe { 0%, 100% { opacity: 0.6; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }
     @keyframes lit { 0%, 100% { fill-opacity: 0.08; stroke-opacity: 0.35; } 12% { fill-opacity: 0.55; stroke-opacity: 1; } 30% { fill-opacity: 0.08; stroke-opacity: 0.35; } }
     @keyframes travel { from { transform: translateX(0); opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } to { transform: translateX(440px); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
-      .float, .spin, .breathe, .block, .pulse { animation: none; }
+      .float, .breathe, .block, .pulse { animation: none; }
     }
   </style>
 
@@ -62,16 +67,16 @@
     </g>
   </g>
 
-  <!-- Snowflake made of lambdas -->
+  <!-- Nix logo, taken from https://brand.nixos.org/logos/nixos-logomark-default-gradient-minimal.svg -->
   <circle class="breathe" cx="1030" cy="160" r="120" fill="url(#glow-nix)" style="animation-delay: 3s"/>
-  <g transform="translate(1030 160) scale(1.15)">
-    <g class="spin">
-      <use href="#lambda" transform="rotate(0) translate(0 -46)" stroke="#7ebae4"/>
-      <use href="#lambda" transform="rotate(60) translate(0 -46)" stroke="#5277c3"/>
-      <use href="#lambda" transform="rotate(120) translate(0 -46)" stroke="#7ebae4"/>
-      <use href="#lambda" transform="rotate(180) translate(0 -46)" stroke="#5277c3"/>
-      <use href="#lambda" transform="rotate(240) translate(0 -46)" stroke="#7ebae4"/>
-      <use href="#lambda" transform="rotate(300) translate(0 -46)" stroke="#5277c3"/>
+  <g transform="translate(1030 160) scale(0.075)">
+    <g class="float">
+      <polygon fill="url(#nix-gradient-dark)" points="-303.9999999999999 -304.8409421321224 -175.9999999999999 -526.5434455009388 384.00000000000006 443.40500673763256 128.00000000000006 443.40500673763256 -4.072608916703642e-14 221.70250336881628 -128.00000000000023 443.40500673763245 -256.0000000000002 443.40500673763245 -320.0000000000002 332.55375505322434 -128.0 0.0" transform="translate(-319.9999999999999 554.2562584220408) rotate(0 319.9999999999999 -554.2562584220408)"/>
+      <polygon fill="url(#nix-gradient-light)" points="-303.9999999999999 -304.8409421321224 -175.9999999999999 -526.5434455009388 384.00000000000006 443.40500673763256 128.00000000000006 443.40500673763256 -4.072608916703642e-14 221.70250336881628 -128.00000000000023 443.40500673763245 -256.0000000000002 443.40500673763245 -320.0000000000002 332.55375505322434 -128.0 0.0" transform="translate(-319.9999999999999 554.2562584220408) rotate(60 319.9999999999999 -554.2562584220408)"/>
+      <polygon fill="url(#nix-gradient-dark)" points="-303.9999999999999 -304.8409421321224 -175.9999999999999 -526.5434455009388 384.00000000000006 443.40500673763256 128.00000000000006 443.40500673763256 -4.072608916703642e-14 221.70250336881628 -128.00000000000023 443.40500673763245 -256.0000000000002 443.40500673763245 -320.0000000000002 332.55375505322434 -128.0 0.0" transform="translate(-319.9999999999999 554.2562584220408) rotate(120 319.9999999999999 -554.2562584220408)"/>
+      <polygon fill="url(#nix-gradient-light)" points="-303.9999999999999 -304.8409421321224 -175.9999999999999 -526.5434455009388 384.00000000000006 443.40500673763256 128.00000000000006 443.40500673763256 -4.072608916703642e-14 221.70250336881628 -128.00000000000023 443.40500673763245 -256.0000000000002 443.40500673763245 -320.0000000000002 332.55375505322434 -128.0 0.0" transform="translate(-319.9999999999999 554.2562584220408) rotate(180 319.9999999999999 -554.2562584220408)"/>
+      <polygon fill="url(#nix-gradient-dark)" points="-303.9999999999999 -304.8409421321224 -175.9999999999999 -526.5434455009388 384.00000000000006 443.40500673763256 128.00000000000006 443.40500673763256 -4.072608916703642e-14 221.70250336881628 -128.00000000000023 443.40500673763245 -256.0000000000002 443.40500673763245 -320.0000000000002 332.55375505322434 -128.0 0.0" transform="translate(-319.9999999999999 554.2562584220408) rotate(240 319.9999999999999 -554.2562584220408)"/>
+      <polygon fill="url(#nix-gradient-light)" points="-303.9999999999999 -304.8409421321224 -175.9999999999999 -526.5434455009388 384.00000000000006 443.40500673763256 128.00000000000006 443.40500673763256 -4.072608916703642e-14 221.70250336881628 -128.00000000000023 443.40500673763245 -256.0000000000002 443.40500673763245 -320.0000000000002 332.55375505322434 -128.0 0.0" transform="translate(-319.9999999999999 554.2562584220408) rotate(300 319.9999999999999 -554.2562584220408)"/>
     </g>
   </g>
 
