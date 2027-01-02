@@ -8,16 +8,16 @@
 }:
 buildGoModule rec {
   pname = "ssv-dkg";
-  version = "3.1.1";
+  version = "4.0.0-hoodi.0";
 
   src = fetchFromGitHub {
     owner = "ssvlabs";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-UEoPr+2fXGeX/eEgLD6yno/VMfiLIY7/nXRSAMJ2Kfo=";
+    hash = "sha256-jJmaMYuf4LY7+3NGUsuuupff9gxV108BSJ7Hj2ovVHQ=";
   };
 
-  vendorHash = "sha256-/j8lq/cnkbCMnxpTMKNf1GMmEdI6iPH8S/ssWwdr2Yo=";
+  vendorHash = "sha256-OMyIWBfqoYNTDeqodbQPvL1UWiIGWoVaqCaFM7ZnGSY=";
 
   buildInputs = [
     bls_1_86
