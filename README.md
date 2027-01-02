@@ -361,16 +361,6 @@ Services run with `DynamicUser` and read secrets through systemd credentials. Mo
 - **Nix**: [packages/rocketpoold/package.nix](packages/rocketpoold/package.nix)
 
 </details>
-<details>
-<summary><strong>staking-deposit-cli</strong> - Secure key generation for deposits</summary>
-
-- **Source**: binary
-- **License**: CC0-1.0
-- **Homepage**: https://github.com/ethereum/staking-deposit-cli
-- **Usage**: `nix run github:nix-community/ethereum.nix#staking-deposit-cli -- --help`
-- **Nix**: [packages/staking-deposit-cli/package.nix](packages/staking-deposit-cli/package.nix)
-
-</details>
 
 ### MEV
 
